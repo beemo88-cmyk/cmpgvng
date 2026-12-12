@@ -80,9 +80,10 @@ export function DropZone() {
         <p className="text-body" style={{ color: "var(--text-secondary)" }}>or use the options below</p>
         
         <div className="flex-center gap-2" style={{ marginTop: "var(--space-4)" }}>
-          <label
+          <button
+            type="button"
             className="btn btn-primary file-input-label"
-            htmlFor="file-upload-input"
+            onClick={() => fileInputRef.current?.click()}
           >
             <span className="icon">
               <svg
@@ -98,16 +99,17 @@ export function DropZone() {
               </svg>
             </span>
             Select Files
-            <input
-              id="file-upload-input"
-              ref={fileInputRef}
-              type="file"
-              multiple
-              accept="image/*,video/*,.avif,.heic,.heif,.mov,.mp4,.webm"
-              hidden
-              onChange={handleFileSelect}
-            />
-          </label>
+          </button>
+          <input
+            id="file-upload-input"
+            ref={fileInputRef}
+            className="visually-hidden"
+            type="file"
+            multiple
+            accept="image/*,video/*,.avif,.heic,.heif,.mov,.mp4,.webm"
+            onChange={handleFileSelect}
+            aria-label="Select images or videos"
+          />
           <button className="btn btn-secondary google-drive-btn" onClick={handleDriveClick} title="Import from Google Drive">
             <span className="icon">
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
